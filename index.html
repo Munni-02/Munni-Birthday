@@ -1348,5 +1348,24 @@ document.querySelectorAll('video').forEach(v=>{
  v.addEventListener('pause',()=>{});
 });
 </script>
+<script>
+/* AUTOMATIC MEDIA PATH FIX */
+document.querySelectorAll('audio source, video source').forEach(source => {
+  source.src = source.getAttribute('src').replace(
+    /^(music|videos|memories)\//,
+    ''
+  );
+
+  source.parentElement.load();
+});
+
+/* FIX ALL PHOTO PATHS */
+photos.forEach(photo => {
+  photo[0] = photo[0].replace(/^images\//, '');
+});
+
+/* REFRESH PHOTO BOOK IF NEEDED */
+console.log('All media paths have been corrected!');
+</script>
 </body>
 </html>
